@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free QR Code Generator | 免费在线二维码生成器</title>
+    <meta name="description" content="Free QR Code Generator online, no watermark, no registration, support URL, Text, WiFi, Phone, SMS, Email. 100% Free & Safe.">
+    <meta name="keywords" content="QR Code Generator, free QR code, online QR maker, no watermark QR code, WiFi QR code">
+    <meta property="og:title" content="Free QR Code Generator | 100% Free & No Watermark">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Free QR Tools">
+    <meta name="theme-color" content="#165DFF">
+    <link rel="canonical" href="/">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+        :root{--bg:#fff;--card:#f9fafb;--text:#111;--border:#e5e7eb;--primary:#165DFF;--success:#36d399;--ad:#f3f4f6}
+        @media(prefers-color-scheme:dark){:root{--bg:#111827;--card:#1f2937;--text:#f9fafb;--border:#374151;--ad:#1f2937}}
+        body{background:var(--bg);color:var(--text);line-height:1.6;padding:16px;max-width:960px;margin:0 auto}
+        .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+        .title{font-size:22px;font-weight:700;color:var(--primary)}
+        .lang-select{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+        .site-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;padding:12px 0;border-bottom:1px solid var(--border)}
+        .nav-item{padding:8px 16px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px;font-weight:500}
+        .nav-item:hover{background:var(--card);opacity:0.8}
+        .nav-item.active{background:var(--primary);color:#fff}
+        .ad-slot{height:100px;background:var(--ad);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--text);opacity:0.4;margin:20px 0}
+        .tool-card{background:var(--card);padding:24px;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,0.05);margin-bottom:24px}
+        .tool-title{font-size:18px;font-weight:600;margin-bottom:16px}
+        .input-area{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin-bottom:12px}
+        .btn{width:100%;padding:14px;border-radius:12px;border:none;font-weight:600;cursor:pointer}
+        .btn-primary{background:var(--primary);color:#fff}
+        .btn-success{background:var(--success);color:#111;margin-top:12px}
+        .result{margin:20px 0;display:flex;justify-content:center}
+        .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+        .option-group{display:flex;flex-direction:column;gap:6px}
+        .option-group label{font-size:14px;font-weight:500;color:var(--text)}
+        .color-input{width:100%;height:40px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:var(--bg)}
+        .file-input{width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px}
+        .size-select{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;cursor:pointer}
+        .file-input-wrapper{position:relative;width:100%;overflow:hidden;cursor:pointer}
+        .file-input-wrapper input[type="file"]{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}
+        .file-input-btn{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;text-align:center;cursor:pointer;user-select:none}
+        .file-input-btn:hover{opacity:0.8}
+        .section{margin-bottom:24px}
+        .section h3{font-size:16px;font-weight:600;margin-bottom:10px}
+        .section p{margin-bottom:8px}
+        .footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);display:flex;gap:14px;flex-wrap:wrap}
+        .footer a{color:var(--primary);text-decoration:none}
+        @media(max-width:640px){.title{font-size:18px}}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="title" data-lang="title">免费二维码生成器</div>
+    <select id="langSwitch" class="lang-select">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="it">Italiano</option>
+        <option value="ms">Bahasa Melayu</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+    </select>
+</div>
+
+<!-- 导航菜单（预留，后续可添加其他工具链接） -->
+<nav class="site-nav">
+    <a href="index.html" class="nav-item active" data-lang="nav_qr">二维码生成器</a>
+    <!-- <a href="barcode.html" class="nav-item" data-lang="nav_barcode">条形码生成器</a> -->
+    <!-- <a href="image.html" class="nav-item" data-lang="nav_image">图片压缩</a> -->
+    <!-- <a href="pdf.html" class="nav-item" data-lang="nav_pdf">PDF工具</a> -->
+</nav>
+
+<!-- Google AdSense 广告位（已预留，默认隐藏效果，审核通过后替换） -->
+<!-- <div class="ad-slot">AdSense Ad Placement (Auto Hidden)</div> -->
+
+<div class="tool-card">
+    <div class="tool-title" data-lang="tool_title">在线生成二维码</div>
+    <input class="input-area" id="content" type="text" placeholder="输入网址、文本、WiFi、电话、邮箱等">
+
+    <div class="options">
+        <div class="option-group">
+            <label data-lang="fg_color">前景色</label>
+            <input type="color" id="fgColor" class="color-input" value="#000000">
+        </div>
+        <div class="option-group">
+            <label data-lang="bg_color">背景色</label>
+            <input type="color" id="bgColor" class="color-input" value="#ffffff">
+        </div>
+        <div class="option-group">
+            <label data-lang="logo_label">Logo图片（可选）</label>
+            <div class="file-input-wrapper">
+                <div class="file-input-btn" id="fileInputBtn" data-lang="choose_file">选择文件</div>
+                <input type="file" id="logoInput" accept="image/*">
+            </div>
+        </div>
+        <div class="option-group">
+            <label data-lang="logo_size">Logo大小</label>
+            <select id="logoSize" class="size-select">
+                <option value="15" data-lang="size_small">小</option>
+                <option value="20" selected data-lang="size_medium">中</option>
+                <option value="25" data-lang="size_large">大</option>
+            </select>
+        </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="makeQR()" data-lang="generate">生成二维码</button>
+    <div class="result" id="qrcode"></div>
+    <button class="btn btn-success" onclick="saveQR()" data-lang="download">下载 PNG</button>
+</div>
+
+<div class="section">
+    <h3 data-lang="intro_title">工具介绍</h3>
+    <p data-lang="intro_desc">免费在线二维码生成器，无需注册、无水印、永久免费、本地生成不上传数据，支持网址、文本、WiFi、电话、邮箱、短信等格式。</p>
+</div>
+
+<div class="section">
+    <h3 data-lang="steps_title">使用步骤</h3>
+    <p data-lang="step1">1. 输入你想生成的内容</p>
+    <p data-lang="step2">2. 点击生成按钮</p>
+    <p data-lang="step3">3. 下载高清无水印二维码</p>
+</div>
+
+<div class="section">
+    <h3 data-lang="faq_title">常见问题</h3>
+    <p data-lang="faq1">Q：生成的二维码永久有效吗？A：是的，永久有效。</p>
+    <p data-lang="faq2">Q：可以商用吗？A：完全可以，无版权限制。</p>
+    <p data-lang="faq3">Q：内容会上传吗？A：不会，全部本地生成。</p>
+</div>
+
+<div class="footer">
+    <a href="about.html" data-lang="about">关于我们</a>
+    <a href="privacy.html" data-lang="privacy">隐私政策</a>
+    <a href="terms.html" data-lang="terms">使用条款</a>
+    <a href="contact.html" data-lang="contact">联系我们</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+<script>
+let currentLogo = null;
+
+document.getElementById('logoInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        document.getElementById('fileInputBtn').textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const img = new Image();
+            img.onload = function() {
+                currentLogo = img;
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    } else {
+        currentLogo = null;
+        document.getElementById('fileInputBtn').textContent = getLangText('choose_file');
+    }
+});
+
+function makeQR(){
+    let t=document.getElementById("content").value;
+    if(!t) return alert(getLangText("empty_tip"));
+
+    const fgColor = document.getElementById("fgColor").value;
+    const bgColor = document.getElementById("bgColor").value;
+    const logoSizePercent = parseInt(document.getElementById("logoSize").value);
+    const canvas = document.createElement("canvas");
+
+    QRCode.toCanvas(canvas, t, {
+        width: 400,
+        margin: 1,
+        color: {
+            dark: fgColor,
+            light: bgColor
+        }
+    }, (error) => {
+        if(error) {
+            alert(getLangText("generate_error"));
+            return;
+        }
+
+        const container = document.getElementById("qrcode");
+        container.innerHTML = '';
+
+        if (currentLogo) {
+            const ctx = canvas.getContext('2d');
+            const logoSize = canvas.width * (logoSizePercent / 100);
+            const x = (canvas.width - logoSize) / 2;
+            const y = (canvas.height - logoSize) / 2;
+
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(x - 5, y - 5, logoSize + 10, logoSize + 10);
+
+            ctx.drawImage(currentLogo, x, y, logoSize, logoSize);
+        }
+
+        container.appendChild(canvas);
+    });
+}
+
+function saveQR(){
+    let t=document.querySelector("#qrcode canvas");
+    if(!t) return alert(getLangText("no_qr_tip"));
+    let e=document.createElement("a");
+    e.href=t.toDataURL("image/png"),e.download="qrcode.png",e.click()
+}
+
+// 完整语言包（新增提示文本）
+const langPack={
+    zh:{
+        title:"免费二维码生成器",
+        tool_title:"在线生成二维码",
+        fg_color:"前景色",
+        bg_color:"背景色",
+        logo_label:"Logo图片（可选）",
+        logo_size:"Logo大小",
+        size_small:"小",
+        size_medium:"中",
+        size_large:"大",
+        choose_file:"选择文件",
+        generate:"生成二维码",
+        download:"下载 PNG",
+        intro_title:"工具介绍",
+        intro_desc:"免费在线二维码生成器，无需注册、无水印、永久免费、本地生成不上传数据，支持网址、文本、WiFi、电话、邮箱、短信等格式。",
+        steps_title:"使用步骤",
+        step1:"1. 输入你想生成的内容",
+        step2:"2. 点击生成按钮",
+        step3:"3. 下载高清无水印二维码",
+        faq_title:"常见问题",
+        faq1:"Q：生成的二维码永久有效吗？A：是的，永久有效。",
+        faq2:"Q：可以商用吗？A：完全可以，无版权限制。",
+        faq3:"Q：内容会上传吗？A：不会，全部本地生成。",
+        about:"关于我们",
+        privacy:"隐私政策",
+        terms:"使用条款",
+        contact:"联系我们",
+        empty_tip:"请输入内容",
+        no_qr_tip:"请先生成二维码",
+        generate_error:"生成失败，请重试",
+        nav_qr:"二维码生成器",
+        nav_barcode:"条形码生成器",
+        nav_image:"图片压缩",
+        nav_pdf:"PDF工具"
+    },
+    en:{
+        title:"Free QR Code Generator",
+        tool_title:"Generate QR Code Online",
+        fg_color:"Foreground Color",
+        bg_color:"Background Color",
+        logo_label:"Logo Image (Optional)",
+        logo_size:"Logo Size",
+        size_small:"Small",
+        size_medium:"Medium",
+        size_large:"Large",
+        choose_file:"Choose File",
+        generate:"Generate",
+        download:"Download PNG",
+        intro_title:"About This Tool",
+        intro_desc:"100% free online QR code generator, no registration, no watermark, no data upload. Support URL, Text, WiFi, Phone, Email, SMS.",
+        steps_title:"How to Use",
+        step1:"1. Enter your content",
+        step2:"2. Click Generate",
+        step3:"3. Download high-quality QR code",
+        faq_title:"FAQ",
+        faq1:"Q: Is it permanent? A: Yes, forever.",
+        faq2:"Q: Can I use commercially? A: Yes, no copyright.",
+        faq3:"Q: Is my data safe? A: Yes, all local.",
+        about:"About Us",
+        privacy:"Privacy Policy",
+        terms:"Terms of Use",
+        contact:"Contact Us",
+        empty_tip:"Please enter content",
+        no_qr_tip:"Please generate QR code first",
+        generate_error:"Generation failed, please try again",
+        nav_qr:"QR Code Generator",
+        nav_barcode:"Barcode Generator",
+        nav_image:"Image Compressor",
+        nav_pdf:"PDF Tools"
+    },
+    ja:{
+        title:"無料QRコード作成",
+        tool_title:"QRコード作成",
+        fg_color:"前景色",
+        bg_color:"背景色",
+        logo_label:"ロゴ画像（オプション）",
+        logo_size:"ロゴサイズ",
+        size_small:"小",
+        size_medium:"中",
+        size_large:"大",
+        choose_file:"ファイルを選択",
+        generate:"作成",
+        download:"ダウンロード",
+        intro_title:"ツール紹介",
+        intro_desc:"登録不要、透かしなし、完全無料のオンラインQRコードジェネレーター。",
+        steps_title:"使い方",
+        step1:"1. テキストを入力",
+        step2:"2. 作成ボタンをタップ",
+        step3:"3. ダウンロード",
+        faq_title:"よくある質問",
+        faq1:"Q: 永久に使えますか？A: はい",
+        faq2:"Q: 商用利用可能？A: はい",
+        faq3:"Q: 安全ですか？A: はい",
+        about:"私たちについて",
+        privacy:"プライバシーポリシー",
+        terms:"利用規約",
+        contact:"お問い合わせ",
+        empty_tip:"コンテンツを入力してください",
+        no_qr_tip:"まずQRコードを作成してください",
+        generate_error:"作成に失敗しました、再試行してください",
+        nav_qr:"QRコード作成",
+        nav_barcode:"バーコード作成",
+        nav_image:"画像圧縮",
+        nav_pdf:"PDFツール"
+    },
+    ko:{
+        title:"무료 QR 코드 생성기",
+        tool_title:"QR 코드 생성",
+        fg_color:"전경색",
+        bg_color:"배경색",
+        logo_label:"로고 이미지 (선택사항)",
+        logo_size:"로고 크기",
+        size_small:"작음",
+        size_medium:"보통",
+        size_large:"큼",
+        choose_file:"파일 선택",
+        generate:"생성",
+        download:"다운로드",
+        intro_title:"소개",
+        intro_desc:"회원가입 불필요, 워터마크 없음, 완전 무료.",
+        steps_title:"사용방법",
+        step1:"1. 내용 입력",
+        step2:"2. 생성 클릭",
+        step3:"3. 다운로드",
+        faq_title:"자주 묻는 질문",
+        faq1:"Q: 영구 사용 가능? A: 예",
+        faq2:"Q: 상업적 사용 가능? A: 예",
+        faq3:"Q: 안전한가요? A: 예",
+        about:"회사 소개",
+        privacy:"개인정보 취급방침",
+        terms:"이용약관",
+        contact:"문의하기",
+        empty_tip:"내용을 입력해주세요",
+        no_qr_tip:"먼저 QR 코드를 생성해주세요",
+        generate_error:"생성에 실패했습니다, 다시 시도해주세요",
+        nav_qr:"QR 코드 생성기",
+        nav_barcode:"바코드 생성기",
+        nav_image:"이미지 압축",
+        nav_pdf:"PDF 도구"
+    },
+    es:{
+        title:"Generador de Códigos QR Gratis",
+        tool_title:"Generar QR",
+        fg_color:"Color de primer plano",
+        bg_color:"Color de fondo",
+        logo_label:"Imagen de logo (Opcional)",
+        logo_size:"Tamaño del logo",
+        size_small:"Pequeño",
+        size_medium:"Mediano",
+        size_large:"Grande",
+        choose_file:"Seleccionar archivo",
+        generate:"Generar",
+        download:"Descargar",
+        intro_title:"Descripción",
+        intro_desc:"100% gratuito, sin marca de agua, sin registro.",
+        steps_title:"Pasos",
+        step1:"1. Ingresa contenido",
+        step2:"2. Generar",
+        step3:"3. Descargar",
+        faq_title:"Preguntas Frecuentes",
+        faq1:"Q: Permanente? A: Sí",
+        faq2:"Q: Uso comercial? A: Sí",
+        faq3:"Q: Seguro? A: Sí",
+        about:"Sobre Nosotros",
+        privacy:"Política de Privacidad",
+        terms:"Términos de Uso",
+        contact:"Contáctanos",
+        empty_tip:"Por favor ingrese contenido",
+        no_qr_tip:"Por favor genere el código QR primero",
+        generate_error:"Error al generar, intente nuevamente",
+        nav_qr:"Generador QR",
+        nav_barcode:"Generador de Códigos",
+        nav_image:"Compresor de Imágenes",
+        nav_pdf:"Herramientas PDF"
+    },
+    de:{
+        title:"Kostenloser QR-Code-Generator",
+        tool_title:"QR-Code erstellen",
+        fg_color:"Vordergrundfarbe",
+        bg_color:"Hintergrundfarbe",
+        logo_label:"Logo-Bild (Optional)",
+        logo_size:"Logo-Größe",
+        size_small:"Klein",
+        size_medium:"Mittel",
+        size_large:"Groß",
+        choose_file:"Datei auswählen",
+        generate:"Erstellen",
+        download:"Herunterladen",
+        intro_title:"Über das Tool",
+        intro_desc:"Kostenlos, ohne Wasserzeichen, ohne Registrierung.",
+        steps_title:"Anleitung",
+        step1:"1. Inhalt eingeben",
+        step2:"2. Erstellen",
+        step3:"3. Herunterladen",
+        faq_title:"Häufig gestellte Fragen",
+        faq1:"Q: Dauerhaft? A: Ja",
+        faq2:"Q: Gewerblich? A: Ja",
+        faq3:"Q: Sicher? A: Ja",
+        about:"Über Uns",
+        privacy:"Datenschutz",
+        terms:"Nutzungsbedingungen",
+        contact:"Kontakt",
+        empty_tip:"Bitte geben Sie Inhalt ein",
+        no_qr_tip:"Bitte erstellen Sie zuerst einen QR-Code",
+        generate_error:"Erstellung fehlgeschlagen, bitte versuchen Sie es erneut",
+        nav_qr:"QR-Code-Generator",
+        nav_barcode:"Barcode-Generator",
+        nav_image:"Bildkomprimierung",
+        nav_pdf:"PDF-Tools"
+    },
+    fr:{
+        title:"Générateur de QR Code Gratuit",
+        tool_title:"Générer un QR Code",
+        fg_color:"Couleur de premier plan",
+        bg_color:"Couleur d'arrière-plan",
+        logo_label:"Image du logo (Optionnel)",
+        logo_size:"Taille du logo",
+        size_small:"Petit",
+        size_medium:"Moyen",
+        size_large:"Grand",
+        choose_file:"Choisir un fichier",
+        generate:"Générer",
+        download:"Télécharger",
+        intro_title:"Présentation",
+        intro_desc:"Gratuit, sans filigrane, sans inscription.",
+        steps_title:"Instructions",
+        step1:"1. Entrez le contenu",
+        step2:"2. Générer",
+        step3:"3. Télécharger",
+        faq_title:"FAQ",
+        faq1:"Q: Permanent? A: Oui",
+        faq2:"Q: Usage commercial? A: Oui",
+        faq3:"Q: Sécurisé? A: Oui",
+        about:"À Propos",
+        privacy:"Politique de Confidentialité",
+        terms:"Conditions d'Utilisation",
+        contact:"Nous Contacter",
+        empty_tip:"Veuillez entrer du contenu",
+        no_qr_tip:"Veuillez d'abord générer le code QR",
+        generate_error:"Échec de la génération, veuillez réessayer",
+        nav_qr:"Générateur QR",
+        nav_barcode:"Générateur de Codes",
+        nav_image:"Compresseur d'Images",
+        nav_pdf:"Outils PDF"
+    },
+    pt:{
+        title:"Gerador de QR Code Gratuito",
+        tool_title:"Gerar QR Code",
+        fg_color:"Cor do primeiro plano",
+        bg_color:"Cor de fundo",
+        logo_label:"Imagem do logotipo (Opcional)",
+        logo_size:"Tamanho do logo",
+        size_small:"Pequeno",
+        size_medium:"Médio",
+        size_large:"Grande",
+        choose_file:"Escolher arquivo",
+        generate:"Gerar",
+        download:"Baixar",
+        intro_title:"Sobre",
+        intro_desc:"100% gratuito, sem marca d'água.",
+        steps_title:"Como Usar",
+        step1:"1. Insira o conteúdo",
+        step2:"2. Gerar",
+        step3:"3. Baixar",
+        faq_title:"Perguntas Frequentes",
+        faq1:"Q: Permanente? A: Sim",
+        faq2:"Q: Uso comercial? A: Sim",
+        faq3:"Q: Seguro? A: Sim",
+        about:"Sobre Nós",
+        privacy:"Política de Privacidade",
+        terms:"Termos de Uso",
+        contact:"Contato",
+        empty_tip:"Por favor, insira o conteúdo",
+        no_qr_tip:"Por favor, gere o código QR primeiro",
+        generate_error:"Falha na geração, tente novamente",
+        nav_qr:"Gerador QR",
+        nav_barcode:"Gerador de Códigos",
+        nav_image:"Compressor de Imagens",
+        nav_pdf:"Ferramentas PDF"
+    },
+    ru:{
+        title:"Бесплатный генератор QR-кодов",
+        tool_title:"Создать QR-код",
+        fg_color:"Цвет переднего плана",
+        bg_color:"Цвет фона",
+        logo_label:"Изображение логотипа (Необязательно)",
+        logo_size:"Размер логотипа",
+        size_small:"Маленький",
+        size_medium:"Средний",
+        size_large:"Большой",
+        choose_file:"Выбрать файл",
+        generate:"Создать",
+        download:"Скачать",
+        intro_title:"О инструменте",
+        intro_desc:"Бесплатно, без водяных знаков.",
+        steps_title:"Инструкция",
+        step1:"1. Введите текст",
+        step2:"2. Создать",
+        step3:"3. Скачать",
+        faq_title:"Часто задаваемые вопросы",
+        faq1:"Q: Постоянный? A: Да",
+        faq2:"Q: Коммерческое использование? A: Да",
+        faq3:"Q: Безопасно? A: Да",
+        about:"О нас",
+        privacy:"Политика конфиденциальности",
+        terms:"Условия использования",
+        contact:"Контакты",
+        empty_tip:"Пожалуйста, введите содержимое",
+        no_qr_tip:"Пожалуйста, сначала создайте QR-код",
+        generate_error:"Ошибка генерации, попробуйте снова",
+        nav_qr:"QR-Генератор",
+        nav_barcode:"Генератор Штрих-кодов",
+        nav_image:"Сжатие Изображений",
+        nav_pdf:"PDF Инструменты"
+    },
+    ar:{
+        title:"مولد رمز الاستجابة السريعة المجاني",
+        tool_title:"إنشاء رمز استجابة سريعة",
+        fg_color:"لون المقدمة",
+        bg_color:"لون الخلفية",
+        logo_label:"صورة الشعار (اختياري)",
+        logo_size:"حجم الشعار",
+        size_small:"صغير",
+        size_medium:"متوسط",
+        size_large:"كبير",
+        choose_file:"اختر ملف",
+        generate:"إنشاء",
+        download:"تحميل",
+        intro_title:"عن الأداة",
+        intro_desc:"مجانًا، بدون علامة مائية، بدون تسجيل.",
+        steps_title:"كيفية الاستخدام",
+        step1:"1. أدخل المحتوى",
+        step2:"2. إنشاء",
+        step3:"3. تحميل",
+        faq_title:"الأسئلة الشائعة",
+        faq1:"س: هل هو دائم؟ ج: نعم",
+        faq2:"س: هل يمكن استخدامه تجارياً؟ ج: نعم",
+        faq3:"س: هل هو آمن؟ ج: نعم",
+        about:"معلومات عنا",
+        privacy:"سياسة الخصوصية",
+        terms:"شروط الاستخدام",
+        contact:"اتصل بنا",
+        empty_tip:"الرجاء إدخال المحتوى",
+        no_qr_tip:"الرجاء إنشاء رمز الاستجابة السريعة أولاً",
+        generate_error:"فشل في الإنشاء، الرجاء المحاولة مرة أخرى",
+        nav_qr:"مولد QR",
+        nav_barcode:"مولد الباركود",
+        nav_image:"ضغط الصور",
+        nav_pdf:"أدوات PDF"
+    },
+    hi:{
+        title:"मुफ्त क्यूआर कोड जनरेटर",
+        tool_title:"क्यूआर कोड बनाएं",
+        fg_color:"अग्रभूमि रंग",
+        bg_color:"पृष्ठभूमि रंग",
+        logo_label:"लोगो छवि (वैकल्पिक)",
+        logo_size:"लोगो का आकार",
+        size_small:"छोटा",
+        size_medium:"मध्यम",
+        size_large:"बड़ा",
+        choose_file:"फ़ाइल चुनें",
+        generate:"बनाएं",
+        download:"डाउनलोड करें",
+        intro_title:"इस टूल के बारे में",
+        intro_desc:"100% मुफ्त, वॉटरमार्क नहीं, रजिस्ट्रेशन नहीं।",
+        steps_title:"उपयोग करने का तरीका",
+        step1:"1. सामग्री डालें",
+        step2:"2. बनाएं",
+        step3:"3. डाउनलोड करें",
+        faq_title:"अक्सर पूछे जाने वाले प्रश्न",
+        faq1:"Q: क्या यह स्थायी है? A: हां",
+        faq2:"Q: क्या व्यावसायिक उपयोग के लिए है? A: हां",
+        faq3:"Q: क्या यह सुरक्षित है? A: हां",
+        about:"हमारे बारे में",
+        privacy:"गोपनीयता नीति",
+        terms:"उपयोग की शर्तें",
+        contact:"संपर्क करें",
+        empty_tip:"कृपया सामग्री दर्ज करें",
+        no_qr_tip:"कृपया पहले क्यूआर कोड बनाएं",
+        generate_error:"जनरेशन विफल, कृपया पुनः प्रयास करें",
+        nav_qr:"क्यूआर कोड जनरेटर",
+        nav_barcode:"बारकोड जनरेटर",
+        nav_image:"इमेज कंप्रेसर",
+        nav_pdf:"PDF टूल्स"
+    },
+    id:{
+        title:"Pembuat Kode QR Gratis",
+        tool_title:"Buat Kode QR",
+        fg_color:"Warna latar depan",
+        bg_color:"Warna latar belakang",
+        logo_label:"Gambar logo (Opsional)",
+        logo_size:"Ukuran logo",
+        size_small:"Kecil",
+        size_medium:"Sedang",
+        size_large:"Besar",
+        choose_file:"Pilih file",
+        generate:"Buat",
+        download:"Unduh",
+        intro_title:"Tentang Alat Ini",
+        intro_desc:"Gratis, tanpa watermark, tanpa daftar.",
+        steps_title:"Cara Pakai",
+        step1:"1. Masukkan konten",
+        step2:"2. Klik Buat",
+        step3:"3. Unduh",
+        faq_title:"Pertanyaan Umum",
+        faq1:"Q: Permanen? A: Ya",
+        faq2:"Q: Bisa komersial? A: Ya",
+        faq3:"Q: Aman? A: Ya",
+        about:"Tentang Kami",
+        privacy:"Kebijakan Privasi",
+        terms:"Syarat Penggunaan",
+        contact:"Hubungi Kami",
+        empty_tip:"Silakan masukkan konten",
+        no_qr_tip:"Silakan buat kode QR dulu",
+        generate_error:"Gagal membuat, silakan coba lagi",
+        nav_qr:"Pembuat QR",
+        nav_barcode:"Pembuat Barcode",
+        nav_image:"Kompres Gambar",
+        nav_pdf:"Alat PDF"
+    },
+    it:{
+        title:"Generatore di QR Code Gratuito",
+        tool_title:"Genera QR Code",
+        fg_color:"Colore di primo piano",
+        bg_color:"Colore di sfondo",
+        logo_label:"Immagine del logo (Opzionale)",
+        logo_size:"Dimensione del logo",
+        size_small:"Piccolo",
+        size_medium:"Medio",
+        size_large:"Grande",
+        choose_file:"Scegli file",
+        generate:"Genera",
+        download:"Scarica",
+        intro_title:"Descrizione",
+        intro_desc:"Gratuito, senza filigrana, senza registrazione.",
+        steps_title:"Istruzioni",
+        step1:"1. Inserisci contenuto",
+        step2:"2. Genera",
+        step3:"3. Scarica",
+        faq_title:"Domande Frequenti",
+        faq1:"Q: Permanente? A: Sì",
+        faq2:"Q: Uso commerciale? A: Sì",
+        faq3:"Q: Sicuro? A: Sì",
+        about:"Chi Siamo",
+        privacy:"Informativa sulla Privacy",
+        terms:"Termini di Utilizzo",
+        contact:"Contattaci",
+        empty_tip:"Inserisci del contenuto",
+        no_qr_tip:"Genera prima il codice QR",
+        generate_error:"Generazione fallita, riprovare",
+        nav_qr:"Generatore QR",
+        nav_barcode:"Generatore Codici",
+        nav_image:"Compressore Immagini",
+        nav_pdf:"Strumenti PDF"
+    },
+    ms:{
+        title:"Pembuat Kod QR Percuma",
+        tool_title:"Buat Kod QR",
+        fg_color:"Warna latar depan",
+        bg_color:"Warna latar belakang",
+        logo_label:"Imej logo (Pilihan)",
+        logo_size:"Saiz logo",
+        size_small:"Kecil",
+        size_medium:"Sederhana",
+        size_large:"Besar",
+        choose_file:"Pilih fail",
+        generate:"Buat",
+        download:"Muat Turun",
+        intro_title:"Tentang Alat Ini",
+        intro_desc:"Percuma, tanpa watermark, tanpa daftar.",
+        steps_title:"Cara Guna",
+        step1:"1. Masukkan kandungan",
+        step2:"2. Buat",
+        step3:"3. Muat Turun",
+        faq_title:"Soalan Lazim",
+        faq1:"Q: Kekal? A: Ya",
+        faq2:"Q: Boleh komersial? A: Ya",
+        faq3:"Q: Selamat? A: Ya",
+        about:"Tentang Kami",
+        privacy:"Dasar Privasi",
+        terms:"Syarat Penggunaan",
+        contact:"Hubungi Kami",
+        empty_tip:"Sila masukkan kandungan",
+        no_qr_tip:"Sila buat kod QR terlebih dahulu",
+        generate_error:"Gagal membuat, sila cuba lagi",
+        nav_qr:"Pembuat QR",
+        nav_barcode:"Pembuat Barcode",
+        nav_image:"Pemampat Imej",
+        nav_pdf:"Alat PDF"
+    },
+    th:{
+        title:"เครื่องมือสร้างคิวอาร์โค้ดฟรี",
+        tool_title:"สร้างคิวอาร์โค้ด",
+        fg_color:"สีพื้นหน้า",
+        bg_color:"สีพื้นหลัง",
+        logo_label:"ภาพโลโก้ (ไม่บังคับ)",
+        logo_size:"ขนาดโลโก้",
+        size_small:"เล็ก",
+        size_medium:"กลาง",
+        size_large:"ใหญ่",
+        choose_file:"เลือกไฟล์",
+        generate:"สร้าง",
+        download:"ดาวน์โหลด",
+        intro_title:"เกี่ยวกับเครื่องมือ",
+        intro_desc:"ฟรี 100%, ไม่มีลายน้ำ, ไม่ต้องสมัครสมาชิก",
+        steps_title:"วิธีใช้งาน",
+        step1:"1. ใส่เนื้อหา",
+        step2:"2. กดสร้าง",
+        step3:"3. ดาวน์โหลด",
+        faq_title:"คำถามที่พบบ่อย",
+        faq1:"Q: ใช้ได้ตลอดไป? A: ใช่",
+        faq2:"Q: ใช้ทางการค้าได้ไหม? A: ได้",
+        faq3:"Q: ปลอดภัยไหม? A: ใช่",
+        about:"เกี่ยวกับเรา",
+        privacy:"นโยบายความเป็นส่วนตัว",
+        terms:"เงื่อนไขการใช้งาน",
+        contact:"ติดต่อเรา",
+        empty_tip:"กรุณากรอกเนื้อหา",
+        no_qr_tip:"กรุณาสร้างคิวอาร์โค้ดก่อน",
+        generate_error:"สร้างไม่สำเร็จ กรุณาลองใหม่",
+        nav_qr:"สร้างคิวอาร์โค้ด",
+        nav_barcode:"สร้างบาร์โค้ด",
+        nav_image:"บีบอัดภาพ",
+        nav_pdf:"เครื่องมือ PDF"
+    },
+    vi:{
+        title:"Tạo Mã QR Miễn Phí",
+        tool_title:"Tạo Mã QR",
+        fg_color:"Màu nền trước",
+        bg_color:"Màu nền sau",
+        logo_label:"Hình logo (Tùy chọn)",
+        logo_size:"Kích thước logo",
+        size_small:"Nhỏ",
+        size_medium:"Trung bình",
+        size_large:"Lớn",
+        choose_file:"Chọn tệp",
+        generate:"Tạo",
+        download:"Tải Xuống",
+        intro_title:"Giới Thiệu",
+        intro_desc:"100% miễn phí, không watermark, không đăng ký.",
+        steps_title:"Hướng Dẫn Sử Dụng",
+        step1:"1. Nhập nội dung",
+        step2:"2. Nhấn Tạo",
+        step3:"3. Tải xuống",
+        faq_title:"Câu Hỏi Thường Gặp",
+        faq1:"Q: Có vĩnh viễn không? A: Có",
+        faq2:"Q: Dùng thương mại được không? A: Được",
+        faq3:"Q: Có an toàn không? A: Có",
+        about:"Về Chúng Tôi",
+        privacy:"Chính Sách Bảo Mật",
+        terms:"Điều Khoản Sử Dụng",
+        contact:"Liên Hệ",
+        empty_tip:"Vui lòng nhập nội dung",
+        no_qr_tip:"Vui lòng tạo mã QR trước",
+        generate_error:"Tạo thất bại, vui lòng thử lại",
+        nav_qr:"Trình Tạo QR",
+        nav_barcode:"Trình Tạo Mã Vạch",
+        nav_image:"Nén Ảnh",
+        nav_pdf:"Công Cụ PDF"
+    }
+};
+
+// 获取当前语言（优先本地存储，默认en）
+function getCurrentLang() {
+    return localStorage.getItem('selectedLang') || 'en';
+}
+
+// 获取指定key的语言文本
+function getLangText(key) {
+    const currentLang = getCurrentLang();
+    return langPack[currentLang][key] || langPack['zh'][key];
+}
+
+// 初始化页面语言
+function initLang() {
+    const currentLang = getCurrentLang();
+    // 设置下拉框选中状态
+    document.getElementById('langSwitch').value = currentLang;
+    // 设置html lang属性
+    document.documentElement.lang = currentLang;
+    // 更新所有带data-lang的元素文本
+    document.querySelectorAll("[data-lang]").forEach(el => {
+        const key = el.getAttribute('data-lang');
+        if (langPack[currentLang][key]) {
+            el.innerText = langPack[currentLang][key];
+        }
+    });
+    // 更新输入框placeholder（多语言）
+    const placeholderMap = {
+        zh: "输入网址、文本、WiFi、电话、邮箱等",
+        en: "Enter URL, text, WiFi, phone, email, etc.",
+        ja: "URL、テキスト、WiFi、電話、メールなどを入力",
+        ko: "URL, 텍스트, WiFi, 전화, 이메일 등을 입력하세요",
+        es: "Ingrese URL, texto, WiFi, teléfono, correo electrónico, etc.",
+        de: "Geben Sie URL, Text, WiFi, Telefon, E-Mail usw. ein",
+        fr: "Entrez URL, texte, WiFi, téléphone, email, etc.",
+        pt: "Insira URL, texto, WiFi, telefone, e-mail, etc.",
+        ru: "Введите URL, текст, WiFi, телефон, электронную почту и т.д.",
+        ar: "أدخل رابط الويب، نص، واي فاي، هاتف، بريد إلكتروني إلخ",
+        hi: "URL, टेक्स्ट, WiFi, फोन, ईमेल आदि दर्ज करें",
+        id: "Masukkan URL, teks, WiFi, telepon, email, dll.",
+        it: "Inserisci URL, testo, WiFi, telefono, email, ecc.",
+        ms: "Masukkan URL, teks, WiFi, telefon, emel, dll.",
+        th: "ใส่ URL, ข้อความ, WiFi, เบอร์โทร, อีเมล ฯลฯ",
+        vi: "Nhập URL, văn bản, WiFi, điện thoại, email, v.v."
+    };
+    document.getElementById('content').placeholder = placeholderMap[currentLang] || placeholderMap['zh'];
+    // 更新页面标题
+    const pageTitleMap = {
+        zh: "免费二维码生成器 | 在线生成QR码",
+        en: "Free QR Code Generator | Online QR Maker",
+        ja: "無料QRコード作成 | オンラインジェネレーター",
+        ko: "무료 QR 코드 생성기 | 온라인 QR 메이커",
+        es: "Generador de Códigos QR Gratis | Creador en Línea",
+        de: "Kostenloser QR-Code-Generator | Online-Ersteller",
+        fr: "Générateur de QR Code Gratuit | Créateur en Ligne",
+        pt: "Gerador de QR Code Gratuito | Criador Online",
+        ru: "Бесплатный QR-Генератор | Онлайн Создатель",
+        ar: "مولد رمز QR مجاني | منشئ عبر الإنترنت",
+        hi: "मुफ्त क्यूआर कोड जनरेटर | ऑनलाइन निर्माता",
+        id: "Pembuat Kode QR Gratis | Pembuat Online",
+        it: "Generatore di QR Code Gratuito | Creatore Online",
+        ms: "Pembuat Kod QR Percuma | Pembuat Dalam Talian",
+        th: "เครื่องมือสร้างคิวอาร์โค้ดฟรี | ผู้สร้างออนไลน์",
+        vi: "Trình Tạo Mã QR Miễn Phí | Trình Tạo Trực Tuyến"
+    };
+    document.title = pageTitleMap[currentLang] || pageTitleMap['en'];
+}
+
+// 监听语言切换事件
+document.getElementById("langSwitch").addEventListener("change", (e) => {
+    const selectedLang = e.target.value;
+    // 保存到本地存储
+    localStorage.setItem('selectedLang', selectedLang);
+    // 重新初始化语言
+    initLang();
+});
+
+// 页面加载时初始化语言
+window.onload = initLang;
+</script>
+</body>
+</html>

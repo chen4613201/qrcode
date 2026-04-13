@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy</title>
+    <meta name="description" content="Privacy Policy for our QR Code Generator. We do NOT collect any user data.">
+    <meta name="robots" content="index, follow">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+        :root{--bg:#fff;--text:#111;--card:#f9fafb;--border:#e5e7eb;--primary:#165DFF}
+        @media(prefers-color-scheme:dark){:root{--bg:#111827;--text:#f9fafb;--card:#1f2937;--border:#374151}}
+        body{background:var(--bg);color:var(--text);max-width:760px;margin:0 auto;padding:24px;line-height:1.7}
+        .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+        .lang-select{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+        .content p{margin-bottom:16px}
+        .footer{border-top:1px solid var(--border);padding-top:20px;display:flex;gap:14px;flex-wrap:wrap}
+        .footer a{color:var(--primary);text-decoration:none}
+    </style>
+</head>
+<body>
+<div class="head">
+    <h1 data-lang="title">隐私政策</h1>
+    <select id="langSwitch" class="lang-select">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="it">Italiano</option>
+        <option value="ms">Bahasa Melayu</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+    </select>
+</div>
+<div class="content">
+    <p data-lang="p1">本网站绝不收集、存储、上传或分享用户输入的任何内容。</p>
+    <p data-lang="p2">所有二维码生成过程均在用户本地浏览器完成，不会发送到任何服务器。</p>
+    <p data-lang="p3">本网站不使用 Cookie 追踪用户，不收集个人身份信息。</p>
+    <p data-lang="p4">本站接入 Google AdSense 广告，广告商可能会使用标准技术投放相关广告。</p>
+</div>
+<div class="footer">
+    <a href="index.html" data-lang="home">首页</a>
+    <a href="about.html" data-lang="about">关于我们</a>
+    <a href="terms.html" data-lang="terms">使用条款</a>
+    <a href="contact.html" data-lang="contact">联系我们</a>
+</div>
+<script>
+const langPack={
+    zh:{title:"隐私政策",p1:"本网站绝不收集、存储、上传或分享用户输入的任何内容。",p2:"所有二维码生成过程均在用户本地浏览器完成，不会发送到任何服务器。",p3:"本网站不使用 Cookie 追踪用户，不收集个人身份信息。",p4:"本站接入 Google AdSense 广告，广告商可能会使用标准技术投放相关广告。",home:"首页",about:"关于我们",terms:"使用条款",contact:"联系我们"},
+    en:{title:"Privacy Policy",p1:"We do NOT collect, store, upload, or share any user data.",p2:"All QR code generation runs locally in your browser, no data sent to servers.",p3:"We do NOT use cookies or track personal information.",p4:"We use Google AdSense, which may use standard technologies for personalized ads.",home:"Home",about:"About Us",terms:"Terms of Use",contact:"Contact Us"},
+    ja:{title:"プライバシーポリシー",p1:"当サイトはユーザーが入力したコンテンツを収集、保存、アップロード、または共有することはありません。",p2:"すべてのQRコード生成プロセスはユーザーのローカルブラウザで完了し、サーバーには送信されません。",p3:"当サイトはCookieを使用してユーザーを追跡したり、個人情報を収集したりすることはありません。",p4:"当サイトはGoogle AdSenseを利用しており、広告主が関連広告を配信するために標準技術を使用する場合があります。",home:"ホーム",about:"私たちについて",terms:"利用規約",contact:"お問い合わせ"},
+    ko:{title:"개인정보 취급방침",p1:"이 웹사이트는 사용자가 입력한 콘텐츠를 수집, 저장, 업로드 또는 공유하지 않습니다.",p2:"모든 QR 코드 생성 프로세스는 사용자의 로컬 브라우저에서 완료되며 서버로 전송되지 않습니다.",p3:"이 웹사이트는 쿠키를 사용하여 사용자를 추적하거나 개인 정보를 수집하지 않습니다.",p4:"이 웹사이트는 Google AdSense를 사용하며 광고주는 관련 광고를 게재하기 위해 표준 기술을 사용할 수 있습니다.",home:"홈",about:"회사 소개",terms:"이용약관",contact:"문의하기"},
+    es:{title:"Política de Privacidad",p1:"Este sitio web NO recopila, almacena, carga ni comparte ningún contenido ingresado por el usuario.",p2:"Todo el proceso de generación de códigos QR se realiza en el navegador local del usuario y no se envía a ningún servidor.",p3:"Este sitio web NO utiliza cookies para rastrear usuarios ni recopila información personal identificable.",p4:"Este sitio utiliza Google AdSense, que puede utilizar tecnologías estándar para mostrar anuncios relevantes.",home:"Inicio",about:"Sobre Nosotros",terms:"Términos de Uso",contact:"Contáctanos"},
+    de:{title:"Datenschutz",p1:"Diese Website sammelt, speichert, lädt hoch oder teilt KEINE vom Benutzer eingegebenen Inhalte.",p2:"Der gesamte QR-Code-Generierungsprozess läuft lokal im Browser des Benutzers ab und wird nicht an Server gesendet.",p3:"Diese Website verwendet KEINE Cookies zur Verfolgung von Benutzern und sammelt keine personenbezogenen Daten.",p4:"Diese Website nutzt Google AdSense, das möglicherweise Standardtechnologien zur Bereitstellung relevanter Werbung verwendet.",home:"Startseite",about:"Über Uns",terms:"Nutzungsbedingungen",contact:"Kontakt"},
+    fr:{title:"Politique de Confidentialité",p1:"Ce site web ne collecte, ne stocke, ne télécharge ni ne partage AUCUN contenu saisi par l'utilisateur.",p2:"Tout le processus de génération de codes QR s'exécute localement dans le navigateur de l'utilisateur et n'est envoyé à aucun serveur.",p3:"Ce site web n'utilise PAS de cookies pour suivre les utilisateurs et ne collecte aucune information personnelle identifiable.",p4:"Ce site utilise Google AdSense, qui peut utiliser des technologies standard pour diffuser des publicités pertinentes.",home:"Accueil",about:"À Propos",terms:"Conditions d'Utilisation",contact:"Nous Contacter"},
+    pt:{title:"Política de Privacidade",p1:"Este site NÃO coleta, armazena, envia ou compartilha nenhum conteúdo inserido pelo usuário.",p2:"Todo o processo de geração de código QR é executado localmente no navegador do usuário e não é enviado para nenhum servidor.",p3:"Este site NÃO usa cookies para rastrear usuários e não coleta informações pessoais identificáveis.",p4:"Este site usa o Google AdSense, que pode usar tecnologias padrão para veicular anúncios relevantes.",home:"Início",about:"Sobre Nós",terms:"Termos de Uso",contact:"Contato"},
+    ru:{title:"Политика конфиденциальности",p1:"Этот сайт НЕ собирает, не хранит, не загружает и не передает какой-либо контент, введенный пользователем.",p2:"Весь процесс генерации QR-кодов выполняется локально в браузере пользователя и не отправляется на какие-либо серверы.",p3:"Этот сайт НЕ использует cookies для отслеживания пользователей и не собирает личную информацию.",p4:"Этот сайт использует Google AdSense, который может использовать стандартные технологии для показа соответствующей рекламы.",home:"Главная",about:"О нас",terms:"Условия использования",contact:"Контакты"},
+    ar:{title:"سياسة الخصوصية",p1:"هذا الموقع لا يجمع أو يخزن أو يرفع أو يشارك أي محتوى يدخله المستخدم.",p2:"تتم جميع عمليات إنشاء رمز الاستجابة السريعة محليًا في متصفح المستخدم ولا يتم إرسالها إلى أي خوادم.",p3:"لا يستخدم هذا الموقع ملفات تعريف الارتباط لتتبع المستخدمين ولا يجمع معلومات شخصية قابلة للتحديد.",p4:"يستخدم هذا الموقع Google AdSense والذي قد يستخدم تقنيات قياسية لعرض الإعلانات ذات الصلة.",home:"الرئيسية",about:"معلومات عنا",terms:"شروط الاستخدام",contact:"اتصل بنا"},
+    hi:{title:"गोपनीयता नीति",p1:"यह वेबसाइट उपयोगकर्ता द्वारा दर्ज की गई किसी भी सामग्री को एकत्र, संग्रहीत, अपलोड या साझा नहीं करती है।",p2:"सभी क्यूआर कोड जनरेशन प्रक्रिया उपयोगकर्ता के स्थानीय ब्राउज़र में चलती है और किसी भी सर्वर पर नहीं भेजी जाती।",p3:"यह वेबसाइट उपयोगकर्ताओं को ट्रैक करने के लिए कुकीज़ का उपयोग नहीं करती है और व्यक्तिगत जानकारी एकत्र नहीं करती है।",p4:"यह वेबसाइट Google AdSense का उपयोग करती है, जो प्रासंगिक विज्ञापनों को प्रदर्शित करने के लिए मानक तकनीकों का उपयोग कर सकता है।",home:"होम",about:"हमारे बारे में",terms:"उपयोग की शर्तें",contact:"संपर्क करें"},
+    id:{title:"Kebijakan Privasi",p1:"Situs web ini TIDAK mengumpulkan, menyimpan, mengunggah, atau membagikan konten apa pun yang dimasukkan oleh pengguna.",p2:"Semua proses pembuatan kode QR berjalan secara lokal di browser pengguna dan tidak dikirim ke server mana pun.",p3:"Situs web ini TIDAK menggunakan cookie untuk melacak pengguna dan tidak mengumpulkan informasi pribadi yang dapat diidentifikasi.",p4:"Situs web ini menggunakan Google AdSense, yang mungkin menggunakan teknologi standar untuk menampilkan iklan yang relevan.",home:"Beranda",about:"Tentang Kami",terms:"Syarat Penggunaan",contact:"Hubungi Kami"},
+    it:{title:"Informativa sulla Privacy",p1:"Questo sito web NON raccoglie, memorizza, carica o condivide alcun contenuto inserito dall'utente.",p2:"Tutto il processo di generazione del codice QR viene eseguito localmente nel browser dell'utente e non viene inviato a nessun server.",p3:"Questo sito web NON utilizza cookie per tracciare gli utenti e non raccoglie informazioni personali identificabili.",p4:"Questo sito utilizza Google AdSense, che può utilizzare tecnologie standard per mostrare annunci pertinenti.",home:"Home",about:"Chi Siamo",terms:"Termini di Utilizzo",contact:"Contattaci"},
+    ms:{title:"Dasar Privasi",p1:"Laman web ini TIDAK mengumpul, menyimpan, memuat naik atau berkongsi sebarang kandungan yang dimasukkan oleh pengguna.",p2:"Semua proses penjanaan kod QR dijalankan secara tempatan dalam pelayar pengguna dan tidak dihantar ke mana-mana pelayan.",p3:"Laman web ini TIDAK menggunakan cookie untuk menjejaki pengguna dan tidak mengumpul maklumat peribadi yang boleh dikenal pasti.",p4:"Laman web ini menggunakan Google AdSense, yang mungkin menggunakan teknologi standard untuk memaparkan iklan yang berkaitan.",home:"Laman Utama",about:"Tentang Kami",terms:"Syarat Penggunaan",contact:"Hubungi Kami"},
+    th:{title:"นโยบายความเป็นส่วนตัว",p1:"เว็บไซต์นี้ไม่รวบรวม จัดเก็บ อัปโหลด หรือแบ่งปันเนื้อหาใดๆ ที่ผู้ใช้ป้อน",p2:"กระบวนการสร้างคิวอาร์โค้ดทั้งหมดทำงานในเบราว์เซอร์ท้องถิ่นของผู้ใช้และไม่ส่งไปยังเซิร์ฟเวอร์ใดๆ",p3:"เว็บไซต์นี้ไม่ใช้คุกกี้เพื่อติดตามผู้ใช้และไม่รวบรวมข้อมูลส่วนบุคคลที่สามารถระบุตัวตนได้",p4:"เว็บไซต์นี้ใช้ Google AdSense ซึ่งอาจใช้เทคโนโลยีมาตรฐานเพื่อแสดงโฆษณาที่เกี่ยวข้อง",home:"หน้าแรก",about:"เกี่ยวกับเรา",terms:"เงื่อนไขการใช้งาน",contact:"ติดต่อเรา"},
+    vi:{title:"Chính Sách Bảo Mật",p1:"Trang web này KHÔNG thu thập, lưu trữ, tải lên hoặc chia sẻ bất kỳ nội dung nào do người dùng nhập.",p2:"Tất cả quá trình tạo mã QR chạy cục bộ trong trình duyệt của bạn và không được gửi đến bất kỳ máy chủ nào.",p3:"Chúng tôi KHÔNG sử dụng cookie để theo dõi người dùng và không thu thập thông tin cá nhân có thể nhận dạng.",p4:"Trang web này sử dụng Google AdSense, có thể sử dụng các công nghệ tiêu chuẩn để hiển thị quảng cáo có liên quan.",home:"Trang Chủ",about:"Về Chúng Tôi",terms:"Điều Khoản Sử Dụng",contact:"Liên Hệ"}
+};
+
+function getCurrentLang() {
+    return localStorage.getItem('selectedLang') || 'en';
+}
+
+function getLangText(key) {
+    const currentLang = getCurrentLang();
+    return langPack[currentLang][key] || langPack['en'][key];
+}
+
+function initLang() {
+    const currentLang = getCurrentLang();
+    document.getElementById('langSwitch').value = currentLang;
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll("[data-lang]").forEach(el => {
+        const key = el.getAttribute('data-lang');
+        if (langPack[currentLang][key]) {
+            el.innerText = langPack[currentLang][key];
+        }
+    });
+    // 更新页面标题
+    document.title = langPack[currentLang]['title'] + " | Free QR Tools";
+}
+
+document.getElementById("langSwitch").addEventListener("change", (e) => {
+    const selectedLang = e.target.value;
+    localStorage.setItem('selectedLang', selectedLang);
+    initLang();
+});
+
+window.onload = initLang;
+</script>
+</body>
+</html>
